@@ -14,7 +14,7 @@ jobs:
     steps:
       # Step 1: Get code from GitHub
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # Step 2: Connect to EC2 and copy addons
       - name: Deploy Addons to EC2
