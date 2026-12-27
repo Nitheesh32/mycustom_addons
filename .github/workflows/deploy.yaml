@@ -26,5 +26,4 @@ jobs:
 
           ssh-keyscan -H ${{ secrets.EC2_HOST }} >> ~/.ssh/known_hosts
 
-          scp -r ./hospital_management
-          ${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}:${{ secrets.EC2_ADDONS_PATH }}/
+          scp -r ./hospital_management "${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}:${{ secrets.EC2_ADDONS_PATH }}/"
