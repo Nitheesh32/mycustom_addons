@@ -25,4 +25,9 @@ jobs:
           chmod 600 ~/.ssh/id_rsa
 
 
-          scp -o StrictHostKeyChecking=no -r ./hospital_management "${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}:${{ secrets.EC2_ADDONS_PATH }}/"
+          scp -o StrictHostKeyChecking=no -r ./* \
+          "${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}:${{ secrets.EC2_ADDONS_PATH }}/"
+
+          ssh -o StrictHostKeyChecking=no \
+          "${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}" \
+          "sudo systemctl restart odoo-server"
