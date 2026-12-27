@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hospital_wizard_form_view" model="ir.ui.view">
+        <field name="name">hospital.wizard.form.view</field>
+        <field name="model">hospital.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="patient_id"/>
+                        <field name="date"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button type="object" name="action_appointment_confirm" string="Confirm" class="btn-primary"/>
+                    <button type="object" name="action_print_pdf" string="Print" class="btn-secondary"/>
+                     <button type="object" name="action_print_excel" string="Excel" class="btn-secondary"/>
+                    <button string="Close" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="hospital_wizard_action" model="ir.actions.act_window">
+        <field name="name">Book Appointment</field>
+        <field name="res_model">hospital.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+      <menuitem id="menu_wizard" name="Appointment" parent="root_patient" action="hospital_wizard_action" sequence="2"/>
+
+</odoo>

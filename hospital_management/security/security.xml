@@ -1,0 +1,54 @@
+<odoo>
+    <record id="hospital_category" model="ir.module.category">
+        <field name="name">Hospital Management</field>
+        <field name="description">Hospital Admin Access</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record model="res.groups.privilege" id="hospital_privilege_group">
+        <field name="name">Hospital</field>
+        <field name="category_id" ref="hospital_management.hospital_category"/>
+    </record>
+
+    <record id="groups_doctor" model="res.groups">
+        <field name="name">Doctor</field>
+        <field name="privilege_id" ref="hospital_management.hospital_privilege_group"/>
+    </record>
+
+        <record id="groups_patients" model="res.groups">
+        <field name="name">Patient</field>
+        <field name="privilege_id" ref="hospital_management.hospital_privilege_group"/>
+    </record>
+
+
+    <record id="access_doctor_patient" model="ir.model.access">
+        <field name="name">access.doctor.patient</field>
+        <field name="model_id" ref="hospital_management.model_hospital_doctor"/>
+        <field name="group_id" ref="hospital_management.groups_doctor"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+       <record id="access_patient_patient" model="ir.model.access">
+        <field name="name">access.patient.patient</field>
+        <field name="model_id" ref="hospital_management.model_hospital_doctor"/>
+        <field name="group_id" ref="hospital_management.groups_patients"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="group_doctor_record_rule" model="ir.rule">
+        <field name="name">Current user record only</field>
+        <field ref="hospital_management.model_hospital_patient" name="model_id"/>
+        <field name="domain_force">[('create_uid','=',user.id)]</field>
+        <field name="groups" eval="[(4,ref('groups_doctor'))]"/>
+    </record>
+
+
+
+
+</odoo>

@@ -1,0 +1,21 @@
+<odoo>
+      <record id="expire_patient_server" model="ir.actions.server">
+            <field name="name">Expire Patients</field>
+            <field name="model_id" ref="hospital_management.model_hospital_patient"/>
+            <field name="binding_model_id" ref="hospital_management.model_hospital_patient"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">action = records.expire_patients()</field>
+      </record>
+
+
+    <record id="expire_patient_cron" model="ir.cron">
+        <field name="name">Expire patients</field>
+        <field name="model_id" ref="model_hospital_patient"/>
+        <field name="state">code</field>
+        <field name="code">model.expired_patients()</field>
+        <field name='interval_number'>1</field>
+        <field name='interval_type'>days</field>
+        <field name="priority">3</field>
+    </record>
+</odoo>

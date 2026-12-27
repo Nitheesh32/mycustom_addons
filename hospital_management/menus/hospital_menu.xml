@@ -1,0 +1,6 @@
+<odoo>
+    <menuitem id="root_patient" name="Hospital Management" sequence="1"/>
+    <menuitem id="main_patient" name="Patients" parent="root_patient" action="action_hospital_patient" sequence="2"/>
+    <menuitem id="main_doctor" name="Doctors" parent="root_patient" action="action_hospital_doctor" sequence="3"/>
+    <menuitem id="menu_wizard" name="Appointment" parent="root_patient" action="hospital_wizard_action" sequence="2"/>
+</odoo>

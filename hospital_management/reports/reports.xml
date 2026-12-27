@@ -1,0 +1,28 @@
+<odoo>
+
+    <record id="action_patient_report" model="ir.actions.report">
+
+        <field name="name">Patient Report</field>
+        <field name="model">hospital.patient</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hospital_management.patient_report_template</field>
+        <field name="report_file">hospital_management.patient_report_template</field>
+        <field name="binding_model_id" ref="model_hospital_patient"/>
+        <field name="binding_type">report</field>
+
+    </record>
+
+
+    <record id="action_patient_excel_report" model="ir.actions.report">
+        <field name="name">Patient Excel Report</field>
+        <field name="model">hospital.patient</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">hospital_management.patient_excel_report</field>
+        <field name="report_file">hospital_management.patient_excel_report</field>
+        <field name="binding_model_id" ref="model_hospital_patient"/>
+        <field name="binding_type">report</field>
+
+    </record>
+
+</odoo>
+
