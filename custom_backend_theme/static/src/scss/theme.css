@@ -1,0 +1,120 @@
+:root {
+    --theme-primary: #7367f0;
+    --theme-primary-hover: #5e50d8;
+    --theme-navbar: #0384fc;
+    --theme-background: #f5f6fc;
+    --theme-header: #eeecff;
+    --theme-border: #e2e4ec;
+}
+
+/* Main navbar */
+.o_main_navbar {
+    background: var(--theme-navbar) !important;
+    border-bottom: 2px solid var(--theme-primary) !important;
+}
+
+/* Navbar sections */
+.o_main_navbar .o_navbar_apps_menu,
+.o_main_navbar .o_menu_sections,
+.o_main_navbar .o_menu_systray {
+    background: var(--theme-navbar) !important;
+}
+
+/* Navbar text */
+.o_main_navbar a,
+.o_main_navbar button,
+.o_main_navbar .dropdown-toggle {
+    color: #ffffff !important;
+}
+
+/* Navbar hover */
+.o_main_navbar a:hover,
+.o_main_navbar button:hover {
+    background-color: var(--theme-primary) !important;
+}
+
+/* Primary buttons */
+.btn-primary {
+    background-color: var(--theme-primary) !important;
+    border-color: var(--theme-primary) !important;
+    border-radius: 7px !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--theme-primary-hover) !important;
+}
+
+/* Control panel */
+.o_control_panel {
+    background-color: #ffffff !important;
+}
+
+/* Page background */
+.o_content {
+    background-color: var(--theme-background);
+}
+
+/* List view header */
+.o_list_view thead th {
+    background-color: var(--theme-header) !important;
+    color: var(--theme-navbar) !important;
+    font-weight: 600;
+}
+
+/* List view records */
+.o_list_view tbody tr {
+    background-color: #ffffff;
+}
+
+.o_list_view tbody tr:hover {
+    background-color: #f1efff !important;
+}
+
+/* Form view */
+.o_form_view .o_form_sheet {
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Input fields */
+.o_form_view input,
+.o_form_view textarea,
+.o_form_view select {
+    border-radius: 6px;
+}
+
+/* Search box */
+.o_searchview {
+    border-radius: 7px;
+}
+
+
+
+/* Application menu dropdown */
+.o-dropdown--menu,
+.o_app_menu_dropdown {
+    background-color: var(--theme-navbar) !important;
+}
+
+/* Dropdown menu items */
+.o-dropdown--menu .dropdown-item,
+.o_app_menu_dropdown .dropdown-item {
+    background-color: var(--theme-navbar) !important;
+    color: #ffffff !important;
+}
+
+/* Dropdown hover */
+.o-dropdown--menu .dropdown-item:hover,
+.o_app_menu_dropdown .dropdown-item:hover {
+    background-color: var(--theme-primary) !important;
+    color: #ffffff !important;
+}
+
+/* Navbar menu items */
+.o_main_navbar .o_menu_sections > button,
+.o_main_navbar .o_menu_sections > a {
+    background-color: var(--theme-navbar) !important;
+    color: #ffffff !important;
+}
+
+

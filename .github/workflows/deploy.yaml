@@ -18,16 +18,32 @@ jobs:
 
       # Step 2: Connect to EC2 and copy addons
       - name: Deploy Addons to EC2
-        run: |
+         run: |
           mkdir -p ~/.ssh
 
           echo "${{ secrets.EC2_SSH_KEY }}" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
 
-
-          rsync -avz --delete -e "ssh -o StrictHostKeyChecking=no" ./* \
-          "${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}:${{ secrets.EC2_ADDONS_PATH }}/"
-
+          # Step 1: Change ownership to ubuntu
           ssh -o StrictHostKeyChecking=no \
-          "${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}" \
-          "sudo systemctl restart odoo-server"
+            "${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}" \
+            "sudo chown -R ubuntu:odoo '${{ secrets.EC2_ADDONS_PATH }}'"
+
+          # Step 2: Transfer addons
+          rsync -avz --delete \
+            --exclude='__pycache__/' \
+            --exclude='*.pyc' \
+            -e "ssh -o StrictHostKeyChecking=no" \
+            ./* \
+            "${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}:${{ secrets.EC2_ADDONS_PATH }}/"
+
+          # Step 3: Change ownership back to odoo
+          ssh -o StrictHostKeyChecking=no \
+            "${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}" \
+            "sudo chown -R odoo:odoo '${{ secrets.EC2_ADDONS_PATH }}'"
+
+          # Step 4: Restart Odoo
+          ssh -o StrictHostKeyChecking=no \
+            "${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}" \
+            "sudo systemctl restart odoo-server"
+
