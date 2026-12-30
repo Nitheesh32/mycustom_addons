@@ -25,7 +25,7 @@ jobs:
           chmod 600 ~/.ssh/id_rsa
 
 
-          rsync -avz --delete -o StrictHostKeyChecking=no -r ./* \
+          rsync -avz --delete -e "ssh -o StrictHostKeyChecking=no" ./* \
           "${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}:${{ secrets.EC2_ADDONS_PATH }}/"
 
           ssh -o StrictHostKeyChecking=no \
