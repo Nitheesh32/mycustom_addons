@@ -18,11 +18,12 @@ jobs:
 
       # Step 2: Connect to EC2 and copy addons
       - name: Deploy Addons to EC2
-         run: |
+        run: |
           mkdir -p ~/.ssh
 
           echo "${{ secrets.EC2_SSH_KEY }}" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
+
 
           # Step 1: Change ownership to ubuntu
           ssh -o StrictHostKeyChecking=no \
@@ -46,4 +47,3 @@ jobs:
           ssh -o StrictHostKeyChecking=no \
             "${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}" \
             "sudo systemctl restart odoo-server"
-
